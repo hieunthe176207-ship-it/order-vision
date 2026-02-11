@@ -1,0 +1,22 @@
+services:
+  be:
+    build:
+      context: ./be
+    container_name: order_vision_be
+    restart: unless-stopped
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4.1-mini}
+      - PORT=3000
+    expose:
+      - "3000"
+
+  fe:
+    build:
+      context: ./fe
+    container_name: order_vision_fe
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - be

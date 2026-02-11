@@ -1,0 +1,168 @@
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #2563eb;
+  --warn: #b45309;
+  --error: #b91c1c;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 18px; /* to hơn cho người lớn tuổi */
+}
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+.header h1 { margin: 0 0 6px; font-size: 30px; }
+.sub { margin: 0 0 12px; color: var(--muted); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  margin: 12px 0;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 860px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Camera box cố định, tránh video bật fullscreen trên mobile */
+.cameraBox {
+  position: relative;
+  width: 100%;
+  height: 52vh;            /* chiếm ~nửa màn hình điện thoại */
+  max-height: 520px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000;
+}
+
+/* Video cover toàn khung */
+.cameraVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+
+  /* iOS Safari: giúp giữ inline */
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+/* Nút chụp nổi trên video */
+.cameraOverlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cameraOverlay .btn {
+  pointer-events: auto;
+}
+
+/* Nút chụp to cho người lớn tuổi */
+.btn.big {
+  font-size: 20px;
+  padding: 16px 20px;
+  border-radius: 999px;
+}
+.preview {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.btnRow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+
+.btn {
+  font-size: 20px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn.primary {
+  background: var(--primary);
+  color: white;
+  border-color: transparent;
+}
+
+.alert {
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  border: 1px solid;
+  background: #fff;
+}
+.alert-warn { border-color: #f59e0b55; color: var(--warn); }
+.alert-error { border-color: #ef444455; color: var(--error); }
+
+.empty { color: var(--muted); padding: 10px 0; }
+
+.totals { display: flex; justify-content: space-between; align-items: center; }
+.bigTotal { font-size: 24px; }
+.bigTotal span { font-size: 34px; font-weight: 800; margin-left: 8px; }
+
+.cols {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 860px) {
+  .cols { grid-template-columns: 1fr 1fr; }
+}
+
+.colCard {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.colHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.pill {
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #eef2ff;
+}
+
+.nums {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.num {
+  background: #f3f4f6;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.note { margin-top: 10px; color: var(--muted); }
+
+.footer { color: var(--muted); font-size: 16px; padding: 8px 0 20px; }
